@@ -64,7 +64,7 @@ Comprehensive evaluation on NUDT-MIRSDT Dataset.
 
 ### :repeat: 2.1 Overall Pipeline
 ![architecture](./figures/architecture.jpg)
-Overall architecture of the proposed network.
+Overall architecture of the proposed network. At every neck level, the long-term branch retrieves historical features from the memory bank via motion-guided memory retrieval (MGMR), the short-term branch aligns the $T$ frame features to the current frame via shift-augmented neighborhood attention (SANA), and gated long--short-term fusion (GLSF) merges the two branches. Level 4 is magnified as an example. $\mathbf{O}_1$ is the final prediction.
 
 ### :jigsaw: 2.2 Core Module
 ![mgmr](./figures/mgmr.jpg)
