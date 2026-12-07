@@ -68,16 +68,16 @@ Overall architecture of the proposed network. At every neck level, the long-term
 
 ### :jigsaw: 2.2 Core Module
 ![mgmr](./figures/mgmr.jpg)
-Structure of MGMR.
+Structure of MGMR. The motion feature is the absolute difference between the current feature and each memory. The similarity between the query and the motion-derived keys is added to the motion score. The top-$k$ memories at each position are selected from the summed scores. Their values are summed with the softmax weights into the retrieved context.
 
 ![sana](./figures/sana.jpg)
-Structure of SANA.
+Structure of SANA. The reference feature is split into eight channel groups, shifted by $s$ pixels in eight directions, and fused with the unshifted feature into the augmented feature. Neighborhood attention with $w \times w$ windows ($w = 3, 5, 7$) queries the augmented feature with the current feature, and a residual block fuses the outputs with the reference feature.
 
 ![sana](./figures/glsf.jpg)
-Structure of GLSF.
+Structure of GLSF. A gate is predicted from the short-term feature and the retrieved context. The retrieved context is refined, multiplied by this gate, and added to the short-term feature to form the fused feature.
 
 ![sana](./figures/mms.jpg)
-Structure of MMS.
+Schematic of  our sampling strategy. MMS maintains consecutive streams on each GPU for parallel memory construction, resetting memories at chunk boundaries.
 
 
 
