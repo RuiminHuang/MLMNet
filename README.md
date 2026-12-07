@@ -47,17 +47,17 @@ Temporal coverage of different schemes on three MIST dataset sequences, where do
 <div align="center">
   <img src="./figures/radar-mist.jpg" width="500" alt="Figure3">
 </div>
-Performance on MIST Dataset.
+Comprehensive evaluation on MIST Dataset.
 
 <div align="center">
   <img src="./figures/radar-mist-hard.jpg" width="500" alt="Figure4">
 </div>
-Performance on MIST-Hard Dataset.
+Comprehensive evaluation on MIST-Hard Dataset.
 
 <div align="center">
   <img src="./figures/radar-nudt-mirsdt.jpg" width="500" alt="Figure5">
 </div>
-Performance on NUDT-MIRSDT Dataset.
+Comprehensive evaluation on NUDT-MIRSDT Dataset.
 
 
 ## :building_construction: 2. The Network
