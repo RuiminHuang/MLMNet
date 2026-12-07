@@ -50,7 +50,7 @@ dataset:
     random_pepper: False
 
 train:
-  exp_name: Train_MLMNet_MIST_decCmem_bce
+  exp_name: Train_MLMNet_MIST
   # DDP: batch_size is streams per GPU/rank; global streams = batch_size * world_size.
   batch_size: 8
   sequence_batching:

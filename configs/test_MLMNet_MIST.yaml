@@ -28,6 +28,6 @@ dataset:
     color_enhance: false
     random_pepper: false
 test:
-  exp_root: ./logs/Test_MLMNet_MIST_decCmem_bce_best
+  exp_root: ./logs/Test_MLMNet_MIST
   num_workers: 8
-  checkpoint: ./logs/Train_MLMNet_MIST_decCmem_bce/20261008_094717/checkpoints/model_epoch_45.pth
+  checkpoint: ./logs/Train_MLMNet_MIST/20261008_094717/checkpoints/model_epoch_45.pth

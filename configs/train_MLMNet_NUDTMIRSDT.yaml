@@ -42,7 +42,7 @@ dataset:
   full_supervision: True
 
 train:
-  exp_name: Train_MLMNet_NUDTMIRSDT_N1decD_hyba10_s1
+  exp_name: Train_MLMNet_NUDTMIRSDT
   # DDP: batch_size is streams per GPU/rank; global streams = batch_size * world_size.
   batch_size: 6
   sequence_batching:

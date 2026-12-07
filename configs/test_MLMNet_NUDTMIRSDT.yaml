@@ -19,6 +19,6 @@ dataset:
   full_supervision: True
 
 test:
-  exp_root: ./logs/Test_MLMNet_NUDTMIRSDT_N1decD_hyba10_s1_best
+  exp_root: ./logs/Test_MLMNet_NUDTMIRSDT
   num_workers: 16
-  checkpoint: ./logs/Train_MLMNet_NUDTMIRSDT_N1decD_hyba10_s1/20261008_141511/checkpoints/model_epoch_22.pth
+  checkpoint: ./logs/Train_MLMNet_NUDTMIRSDT/20261008_141511/checkpoints/model_epoch_22.pth
