@@ -1,0 +1,60 @@
+model:
+  network:
+    name: MLMNet
+    deep_supervision: True
+    use_long_temporal_memory: True
+    long_temporal_memory_cfg:
+      levels: [ 1, 2 ]
+      memory_size: 8
+      write_stride: 4
+      min_temporal_gap: 10
+      key_reduction: 2
+      topk: 2
+      use_motion_score: True
+      detach_update: True
+  optimizer:
+    type: AdamW
+    init_lr: !!float 5e-4
+    betas: [ 0.9, 0.999 ]
+    weight_decay: !!float 1e-4
+  lr_scheduler:
+    warmup_iters: 500  # number of warmup iters (-1 for no warmup)
+    scheduler:
+      type: StepLR
+      step_interval: epoch  # iter or epoch (every iter or every epoch to update once)
+      step_size: 5
+      gamma: 0.5
+  loss:
+    num_preds: 3  # 三级预测头 pred_z_1/2/3 的多尺度深监督
+    loss_1:
+      type: SoftIoULoss
+      weight: [ 1, 0, 0 ]       # 只监督主头 pred_z_1：保留 SoftIoU 带来的边界锐度
+      smooth: 1
+      reduction: mean
+    loss_2:
+      type: BceLoss             # 主头：逐像素标定锚；粗头：BCE 深监督（替代粗尺度 SoftIoU）
+      weight: [ 0.0167, 0.5, 0.25 ]  # 主头锚 ×10（0.00167 → 0.0167）；粗头不变
+      reduction: mean
+
+dataset:
+  name: NUDT-MIRSDT
+  root: /data2/hrm/Datasets/NUDT-MIRSDT/NUDT-MIRSDT
+  full_supervision: True
+
+train:
+  exp_name: Train_MLMNet_NUDTMIRSDT_N1decD_hyba10_s1
+  # DDP: batch_size is streams per GPU/rank; global streams = batch_size * world_size.
+  batch_size: 6
+  sequence_batching:
+    enabled: True
+    chunk_length: 32
+    seed: 1
+    drop_last: True
+  # Keep per-rank workers moderate for DDP smoke tests.
+  num_workers: 8
+  total_epochs: 30
+  log_interval: 50
+  save_interval: 1
+  val_interval: 1
+  val_start_epoch: 1
+  resume:

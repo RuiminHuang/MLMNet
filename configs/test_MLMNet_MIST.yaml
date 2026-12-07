@@ -1,0 +1,33 @@
+model:
+  network:
+    name: MLMNet
+    deep_supervision: true
+    use_long_temporal_memory: true
+    long_temporal_memory_cfg:
+      levels:
+      - 2
+      memory_size: 4
+      write_stride: 4
+      min_temporal_gap: 5
+      key_reduction: 2
+      topk: 4
+      use_motion_score: true
+      detach_update: true
+dataset:
+  name: MIST
+  root: /data2/hrm/Datasets/MIST/MIST
+  num_inputs: 5
+  img_size:
+  - 384
+  - 384
+  frame_padding: false
+  data_aug:
+    random_flip: false
+    random_crop: false
+    random_rotation: false
+    color_enhance: false
+    random_pepper: false
+test:
+  exp_root: ./logs/Test_MLMNet_MIST_decCmem_bce_best
+  num_workers: 8
+  checkpoint: ./logs/Train_MLMNet_MIST_decCmem_bce/20261008_094717/checkpoints/model_epoch_45.pth

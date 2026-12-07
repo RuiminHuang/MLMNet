@@ -1,0 +1,24 @@
+model:
+  network:
+    name: MLMNet
+    deep_supervision: True
+    use_long_temporal_memory: True
+    long_temporal_memory_cfg:
+      levels: [ 1, 2 ]
+      memory_size: 8
+      write_stride: 4
+      min_temporal_gap: 10
+      key_reduction: 2
+      topk: 2
+      use_motion_score: True
+      detach_update: True
+
+dataset:
+  name: NUDT-MIRSDT
+  root: /data2/hrm/Datasets/NUDT-MIRSDT/NUDT-MIRSDT
+  full_supervision: True
+
+test:
+  exp_root: ./logs/Test_MLMNet_NUDTMIRSDT_N1decD_hyba10_s1_best
+  num_workers: 16
+  checkpoint: ./logs/Train_MLMNet_NUDTMIRSDT_N1decD_hyba10_s1/20261008_141511/checkpoints/model_epoch_22.pth
