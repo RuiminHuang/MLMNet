@@ -4,7 +4,7 @@
 [![Static Badge](https://img.shields.io/badge/language-Python-blue?style=flat-square)](https://www.python.org/)
 [![Static Badge](https://img.shields.io/badge/framework-PyTorch-blue?style=flat-square)](https://pytorch.org/)
 [![Static Badge](https://img.shields.io/badge/license-Apache2.0-blue?style=flat-square)](./LICENSE)
-[![Static Badge](https://visitor-badge.laobi.icu/badge?page_id=RuiminHuang.LW-DSTransNet)](https://github.com/RuiminHuang/MLMNet)
+[![Static Badge](https://visitor-badge.laobi.icu/badge?page_id=RuiminHuang.MLMNet)](https://github.com/RuiminHuang/MLMNet)
 
 The official implementation of the paper "Motion-Aware Long-Term Memory Network for Fast-Moving Infrared Small Target Detection" in PyTorch.
 
